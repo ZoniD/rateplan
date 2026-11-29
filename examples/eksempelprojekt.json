@@ -1,0 +1,33 @@
+{
+  "name": "Eksempelbyggeriet",
+  "customer_name": "Boligselskabet Eksempel",
+  "customer_number": 1001,
+  "phases": [
+    {"name": "Projektforslag", "fee": "950000.00", "start_month": "2026-11-01", "weights": [1, 1, 1]},
+    {"name": "Myndighedsprojekt", "fee": "350000.00", "start_month": "2027-02-01", "weights": [2, 1]},
+    {"name": "Udbudsprojekt", "fee": "1150000.00", "start_month": "2027-03-01", "weights": [1, 2, 2, 2, 2, 1]},
+    {"name": "Udførelsesprojekt", "fee": "250000.00", "start_month": "2027-10-01", "weights": [1]},
+    {"name": "Udførelse", "fee": "1250000.00", "start_month": "2027-11-01", "weights": [1, 1, 1, 1, 1, 1, 1, 1]},
+    {"name": "As-built", "fee": "85000.00", "start_month": "2028-07-01", "weights": [1]},
+    {"name": "5-års gennemgang", "fee": "35000.00", "start_month": "2033-07-01", "weights": [1]}
+  ],
+  "distribution_items": [
+    {"name": "Projekteringsledelse", "amount": "300000.00",
+     "phase_names": ["Projektforslag", "Myndighedsprojekt", "Udbudsprojekt", "Udførelsesprojekt"]},
+    {"name": "Arbejdsmiljøkoordinering (projektering)", "amount": "45000.00",
+     "phase_names": ["Projektforslag", "Myndighedsprojekt", "Udbudsprojekt", "Udførelsesprojekt"]},
+    {"name": "IKT-ledelse", "amount": "50000.00",
+     "phase_names": ["Projektforslag", "Myndighedsprojekt", "Udbudsprojekt", "Udførelsesprojekt", "Udførelse"]},
+    {"name": "Risikoanalyse og -styring", "amount": "150000.00",
+     "phase_names": ["Projektforslag", "Myndighedsprojekt", "Udbudsprojekt", "Udførelsesprojekt", "Udførelse"]},
+    {"name": "Arbejdsmiljøkoordinering (udførelse)", "amount": "175000.00",
+     "phase_names": ["Udførelse"]}
+  ],
+  "sub_consultants": [
+    {"name": "Ingeniørfirma A", "mode": "fixed", "fixed_amounts": {
+      "Projektforslag": "154000.00", "Myndighedsprojekt": "32000.00", "Udbudsprojekt": "100000.00",
+      "Udførelsesprojekt": "44000.00", "Udførelse": "176000.00", "As-built": "22000.00",
+      "5-års gennemgang": "11000.00"}},
+    {"name": "Landskabsarkitekt B", "mode": "percent", "total": "300000.00"}
+  ]
+}
