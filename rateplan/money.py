@@ -23,6 +23,7 @@ def from_ore(ore: int) -> Decimal:
 
 def format_kr(value: Decimal | str) -> str:
     """Decimal('1234567.5') -> '1.234.567,50 kr.' (dansk talformat)."""
+
     text = f"{Decimal(value):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     return f"{text} kr."
 
