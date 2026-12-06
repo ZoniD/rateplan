@@ -33,7 +33,10 @@ def allocate_distribution(
     for item in items:
         unknown = [n for n in item.phase_names if n not in fees]
         if unknown:
-            raise CalculationError(f"'{item.name}' peger på ukendte faser: {unknown}")
+            raise CalculationError(
+                f"'{item.name}' peger på ukendte faser: {unknown}."
+                f" Projektets faser er: {list(fees)}"
+            )
         weights = [to_ore(fees[n]) for n in item.phase_names]
         if sum(weights) == 0:
             raise CalculationError(f"'{item.name}' kan ikke fordeles på faser uden honorar")
@@ -56,7 +59,10 @@ def sub_amounts_per_phase(
     if sub.mode == "fixed":
         unknown = [n for n in sub.fixed_amounts if n not in phase_totals]
         if unknown:
-            raise CalculationError(f"'{sub.name}' peger på ukendte faser: {unknown}")
+            raise CalculationError(
+                f"'{sub.name}' peger på ukendte faser: {unknown}."
+                f" Projektets faser er: {list(phase_totals)}"
+            )
         amounts = {n: sub.fixed_amounts.get(n, Decimal("0")) for n in phase_totals}
     else:
         names = list(phase_totals)

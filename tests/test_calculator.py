@@ -46,7 +46,7 @@ def test_unknown_phase_in_distribution_is_rejected(example_project: ProjectDefin
         example_project,
         distribution_items=(DistributionItem("X", Decimal("100"), ("Findes ikke",)),),
     )
-    with pytest.raises(CalculationError, match="ukendte faser"):
+    with pytest.raises(CalculationError, match="ukendte faser.*Projektets faser er"):
         build_rate_plan(bad)
 
 
