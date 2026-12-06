@@ -45,9 +45,11 @@ class Settings:
             economic_mode=mode,
             economic_app_secret_token=os.environ.get("ECONOMIC_APP_SECRET_TOKEN", ""),
             economic_agreement_grant_token=os.environ.get("ECONOMIC_AGREEMENT_GRANT_TOKEN", ""),
-            economic_layout_number=int(os.environ.get("ECONOMIC_LAYOUT_NUMBER", "0")),
-            economic_payment_terms_number=int(os.environ.get("ECONOMIC_PAYMENT_TERMS_NUMBER", "0")),
-            economic_vat_zone_number=int(os.environ.get("ECONOMIC_VAT_ZONE_NUMBER", "0")),
+            economic_layout_number=int(os.environ.get("ECONOMIC_LAYOUT_NUMBER") or "0"),
+            economic_payment_terms_number=int(
+                os.environ.get("ECONOMIC_PAYMENT_TERMS_NUMBER") or "0"
+            ),
+            economic_vat_zone_number=int(os.environ.get("ECONOMIC_VAT_ZONE_NUMBER") or "0"),
             economic_product_number=os.environ.get("ECONOMIC_PRODUCT_NUMBER", ""),
         )
         if mode == "live" and not (
